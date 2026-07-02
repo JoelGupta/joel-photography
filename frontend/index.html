@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Sheet — A Photography Journal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <header class="site-header" data-reveal>
+      <div class="wordmark">
+        <span class="wordmark-title">CONTACT SHEET</span>
+        <span class="wordmark-sub">— a photography journal —</span>
+      </div>
+      <nav class="site-nav">
+        <a href="#gallery">Frames</a>
+        <a href="#map">Map</a>
+        <a href="#stats">Stats</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-frame-number" aria-hidden="true">No. 001 / 008</div>
+      <h1 class="hero-title">Light, held<br />still for a moment.</h1>
+      <p class="hero-sub">
+        A running log of frames shot on the Sony A7III — street, landscape, and
+        portrait work, tagged with the settings and the place they were made.
+      </p>
+      <a class="hero-cta" href="#gallery">
+        <span>View the frames</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path
+            d="M8 1v13M2 8l6 6 6-6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-heading" data-reveal>
+        <span class="section-eyebrow">01 — Frames</span>
+        <h2>The Gallery</h2>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" data-reveal>
+        <!-- injected by app.js from /api/categories -->
+      </div>
+
+      <div class="photo-grid" id="photo-grid">
+        <!-- injected by app.js -->
+      </div>
+    </section>
+
+    <section class="map-section" id="map">
+      <div class="section-heading" data-reveal>
+        <span class="section-eyebrow">02 — Where</span>
+        <h2>Frame Locations</h2>
+        <p class="section-note">
+          Pins filter to match whatever's selected in the gallery above.
+        </p>
+      </div>
+      <div id="map-canvas" data-reveal></div>
+    </section>
+
+    <section class="stats-section" id="stats">
+      <div class="section-heading" data-reveal>
+        <span class="section-eyebrow">03 — Log Book</span>
+        <h2>Shooting Habits</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" data-reveal>
+          <h3>Frames by Category</h3>
+          <canvas id="category-chart" height="220"></canvas>
+        </div>
+        <div class="stat-card" data-reveal>
+          <h3>ISO Distribution</h3>
+          <canvas id="iso-chart" height="220"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" data-reveal>
+      <p>Shot on film habits, printed in code. &copy; 2026.</p>
+    </footer>
+
+    <!-- EXIF ticket template, cloned per photo -->
+    <template id="exif-template">
+      <div class="exif-ticket">
+        <div class="exif-row">
+          <span>APERTURE</span><b data-field="aperture"></b>
+        </div>
+        <div class="exif-row">
+          <span>SHUTTER</span><b data-field="shutter"></b>
+        </div>
+        <div class="exif-row"><span>ISO</span><b data-field="iso"></b></div>
+        <div class="exif-row">
+          <span>FOCAL</span><b data-field="focal_length"></b>
+        </div>
+        <div class="exif-row">
+          <span>CAMERA</span><b data-field="camera"></b>
+        </div>
+      </div>
+    </template>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
